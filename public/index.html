@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | VirusTotal Powered Threat Analyzer</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Radar Background -->
+    <div class="radar-bg">
+        <div class="radar-sweep"></div>
+        <div class="radar-grid"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-arrow"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <h1 class="logo-text">CyberShield</h1>
+                <span class="api-status" id="apiStatus" title="VirusTotal API Status">
+                    <i class="fas fa-plug"></i>
+                </span>
+            </div>
+            <p class="tagline">Powered by VirusTotal API | Advanced Malware Detection</p>
+        </header>
+
+        <!-- Scanner Section -->
+        <section class="scanner-section">
+            <div class="scanner-card">
+                <h2 class="scanner-title">
+                    <i class="fas fa-search"></i>
+                    Enter URL to Analyze
+                </h2>
+                
+                <div class="input-group">
+                    <input 
+                        type="url" 
+                        class="url-input" 
+                        id="urlInput"
+                        placeholder="https://example.com"
+                        autocomplete="off"
+                        spellcheck="false">
+                    <button class="analyze-btn" id="analyzeBtn">
+                        <i class="fas fa-play"></i>
+                        Scan with VirusTotal
+                    </button>
+                </div>
+
+                <div class="quick-examples">
+                    <span>Try:</span>
+                    <button class="example-btn" data-url="https://google.com">
+                        <i class="fas fa-globe"></i>
+                        google.com
+                    </button>
+                    <button class="example-btn" data-url="https://github.com">
+                        <i class="fab fa-github"></i>
+                        github.com
+                    </button>
+                    <button class="example-btn" data-url="https://example.com">
+                        <i class="fas fa-code"></i>
+                        example.com
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <!-- Risk Meter -->
+            <div class="risk-card">
+                <div class="risk-header">
+                    <h3><i class="fas fa-chart-line"></i> VirusTotal Analysis</h3>
+                    <div class="risk-score" id="riskScore">0</div>
+                </div>
+                
+                <div class="risk-meter">
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="meterFill"></div>
+                    </div>
+                    <div class="risk-labels">
+                        <span>Safe</span>
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                
+                <div class="verdict-box" id="verdictBox">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Ready to Scan</span>
+                </div>
+
+                <!-- VirusTotal Stats -->
+                <div class="vt-stats" id="vtStats">
+                    <div class="vt-stat">
+                        <span class="vt-label">Malicious</span>
+                        <span class="vt-value" id="vtMalicious">0</span>
+                    </div>
+                    <div class="vt-stat">
+                        <span class="vt-label">Suspicious</span>
+                        <span class="vt-value" id="vtSuspicious">0</span>
+                    </div>
+                    <div class="vt-stat">
+                        <span class="vt-label">Harmless</span>
+                        <span class="vt-value" id="vtHarmless">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Terminal -->
+            <div class="terminal-card">
+                <div class="terminal-header">
+                    <h3><i class="fas fa-terminal"></i> VirusTotal Scan Results</h3>
+                    <div class="terminal-controls">
+                        <button class="ctrl-btn" id="clearBtn" title="Clear">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="ctrl-btn" id="copyBtn" title="Copy">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="terminal-output" id="terminalOutput">
+                    <div class="terminal-line">
+                        <span class="timestamp">[12:00:00]</span>
+                        <span class="system">VirusTotal Scanner initialized...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="timestamp">[12:00:00]</span>
+                        <span class="system">API Key: Connected ✓</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="timestamp">[12:00:00]</span>
+                        <span class="info">Enter URL and click "Scan with VirusTotal"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalScans">0</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="avgTime">0ms</div>
+                    <div class="stat-label">Avg. Time</div>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-virus"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="threatsFound">0</div>
+                    <div class="stat-label">Malicious URLs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 CyberShield | Powered by VirusTotal API | Advanced Threat Detection</p>
+            <div class="footer-links">
+                <a href="https://www.virustotal.com" target="_blank"><i class="fas fa-database"></i> VirusTotal</a>
+                <a href="#"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
